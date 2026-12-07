@@ -1,0 +1,34 @@
+// Package greeter.v1 定义 gRPC demo 使用的 Greeter 服务。
+//
+// 重新生成 Go 代码（需要 protoc、protoc-gen-go、protoc-gen-go-grpc）：
+//
+//	protoc -I examples/grpc/proto \
+//	  --go_out=examples/grpc/gen --go_opt=paths=source_relative \
+//	  --go-grpc_out=examples/grpc/gen --go-grpc_opt=paths=source_relative \
+//	  examples/grpc/proto/greeter/v1/greeter.proto
+syntax = "proto3";
+
+package greeter.v1;
+
+option go_package = "github.com/xiws/groundhog/examples/grpc/gen/greeter/v1;greeterv1";
+
+// Greeter 提供问候能力。
+service Greeter {
+  // SayHello 是普通的一元 RPC。
+  rpc SayHello(HelloRequest) returns (HelloReply);
+
+  // SayHelloStream 是服务端流式 RPC，按 count 条逐个返回问候语。
+  rpc SayHelloStream(HelloRequest) returns (stream HelloReply);
+}
+
+message HelloRequest {
+  // name 是必填的问候对象。
+  string name = 1;
+
+  // count 仅在 SayHelloStream 中使用，表示要返回的条数（默认 3，最大 100）。
+  int32 count = 2;
+}
+
+message HelloReply {
+  string message = 1;
+}
